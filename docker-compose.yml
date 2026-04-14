@@ -1,1 +1,33 @@
+version: '3.8'
 
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: proyecto_vs
+      POSTGRES_USER: usuario
+      POSTGRES_PASSWORD: contraseña
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://usuario:contraseña@postgres:5432/proyecto_vs
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
