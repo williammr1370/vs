@@ -21,7 +21,6 @@ app.add_middleware(
     ],
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],  # OPTIONS es clave
-    allow_methods=["*"],
     allow_headers=["*"],
     max_age=600,  # Cache para preflight
 )
