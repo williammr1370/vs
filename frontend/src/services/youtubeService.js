@@ -1,6 +1,8 @@
+// frontend/src/services/youtubeService.js
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:8000/api';
+// 👇 Usa la variable de entorno que configurarás en Vercel
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -10,12 +12,7 @@ const api = axios.create({
 });
 
 export const youtubeService = {
-  // Obtener videos de un canal
   getChannelVideos: (channelId) => api.get(`/videos/channel/${channelId}`),
-  
-  // Obtener estadísticas de un video
   getVideoStats: (videoId) => api.get(`/videos/stats/${videoId}`),
-  
-  // Disparar actualización en segundo plano
   triggerUpdate: (channelId) => api.post(`/videos/fetch-and-store/${channelId}`),
 };
