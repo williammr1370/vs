@@ -19,7 +19,7 @@ const categories = [
   { id: '29', name: '🏦 Finanzas' },
   { id: '30', name: '🎓 Cursos y Estilos de Vida' },
   { id: '31', name: '🆕 Noticias y Política' },
-  { id: '32', name: '💪 Deportes' },
+//  { id: '32', name: '💪 Deportes' },
 ];
 
 const countries = [
