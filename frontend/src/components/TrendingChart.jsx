@@ -16,7 +16,7 @@ const categories = [
   { id: '26', name: '🐶 Mascotas y Animales' },
 //  { id: '27', name: '👶 Educación' },
   { id: '28', name: '🔬 Ciencia y Tecnología' },
-  { id: '29', name: '🏦 Finanzas' },
+//  { id: '29', name: '🏦 Finanzas' },
 //  { id: '30', name: '🎓 Cursos y Estilos de Vida' },
 //  { id: '31', name: '🆕 Noticias y Política' },
 //  { id: '32', name: '💪 Deportes' },
