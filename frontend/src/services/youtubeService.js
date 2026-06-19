@@ -15,7 +15,7 @@ export const youtubeService = {
   getMonitoredChannels: () => api.get('/videos/channels/monitored'),
   addChannels: (data) => api.post('/videos/channels/add', data),
   fetchAllChannels: () => api.post('/videos/channels/fetch-all'),
-  getChannelVideosWithMetrics: (channelId, startDate = '2026-03-01') => 
+  getChannelVideosWithMetrics: (channelId, startDate = '2026-06-01') => 
     api.get(`/videos/channel/${channelId}/videos?start_date=${startDate}`),
   deleteChannel: (channelId) => api.delete(`/videos/channels/${channelId}`),
   
