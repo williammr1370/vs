@@ -9,3 +9,7 @@ python-multipart
 celery
 redis
 httpx
+instagram-business-api
+python-jose[cryptography]
+passlib[bcrypt]
+aiofiles

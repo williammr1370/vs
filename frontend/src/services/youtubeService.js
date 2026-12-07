@@ -15,17 +15,18 @@ export const youtubeService = {
   getMonitoredChannels: () => api.get('/videos/channels/monitored'),
   addChannels: (data) => api.post('/videos/channels/add', data),
   fetchAllChannels: () => api.post('/videos/channels/fetch-all'),
-  getChannelVideosWithMetrics: (channelId, startDate = '2026-06-01') => 
-    api.get(`/videos/channel/${channelId}/videos?start_date=${startDate}`),
+  getChannelVideosWithMetrics: (channelId, startDate = '2026-03-01') =>
+    api.get(`/videos/channel/${encodeURIComponent(channelId)}/videos?start_date=${startDate}`),
   deleteChannel: (channelId) => api.delete(`/videos/channels/${channelId}`),
-  
-  // ========== NUEVA VISTA (Tendencias de YouTube) ==========
+
+  // ========== VISTA DE TENDENCIAS DE YOUTUBE ==========
   getTrendingVideos: (regionCode = 'PE', categoryId = null, maxResults = 50) => {
     let url = `/videos/trending?region_code=${regionCode}&max_results=${maxResults}`;
     if (categoryId) url += `&category_id=${categoryId}`;
     return api.get(url);
   },
-  getCategories: () => api.get('/videos/categories'),
-  getTrendingByCountry: (regionCode) => 
-    api.get(`/videos/trending/country/${regionCode}`),
+  getCategories: (regionCode = 'PE') =>
+    api.get(`/videos/categories?region_code=${regionCode}`),
+  getTrendingByCountry: (regionCode, maxResults = 50) =>
+    api.get(`/videos/trending/country/${regionCode}?max_results=${maxResults}`),
 };

@@ -1,0 +1,29 @@
+# Entornos virtuales y variables sensibles
+.env
+*.env
+backend/.env
+backend/venv/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+backend/celerybeat-schedule.db
+
+# Node / React
+frontend/node_modules/
+node_modules/
+frontend/build/
+build/
+.eslintcache
+
+# Logs y archivos temporales
+*.log
+.DS_Store
+Thumbs.db
+
+# Respaldos locales de versiones anteriores
+*_v0.*
+*_v1.*

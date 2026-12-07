@@ -1,30 +1,36 @@
 # backend/app/main.py
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+import logging
 import os
+from pathlib import Path
 from dotenv import load_dotenv
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.middleware.base import BaseHTTPMiddleware
 
-# Cargar variables de entorno desde .env
-load_dotenv()
+# Cargar variables de entorno desde backend/.env
+_BACKEND_ENV = Path(__file__).resolve().parent.parent / ".env"
+if _BACKEND_ENV.exists():
+    load_dotenv(_BACKEND_ENV)
+else:
+    load_dotenv()
 
-# Importar modelos y base de datos
-from .database import engine
 from . import models
+from .database import engine
+from .routers import videos
 
-# ✅ Crear tablas en la base de datos al iniciar
+# Verificar/Crear tablas en la base de datos al iniciar
 print("🔨 Verificando/Creando tablas en la base de datos...")
 models.Base.metadata.create_all(bind=engine)
 print("✅ Tablas listas")
 
-# Crear la aplicación FastAPI
 app = FastAPI(
     title="Proyecto VS API",
     version="1.0.0",
-    description="API para analítica de videos de YouTube"
+    description="API para analítica de videos de YouTube",
 )
 
 # ========== CONFIGURACIÓN CORS ==========
-# Orígenes permitidos (desarrollo + producción)
 origins = [
     "http://localhost:5173",
     "http://localhost:3000",
@@ -37,12 +43,12 @@ origins = [
     "https://videostreaming.bmat.info",
 ]
 
-# Si hay variable de entorno ALLOWED_ORIGINS, usarla
 allowed_origins_env = os.getenv("ALLOWED_ORIGINS")
 if allowed_origins_env:
-    origins.extend([origin.strip() for origin in allowed_origins_env.split(",")])
+    origins.extend(
+        [origin.strip() for origin in allowed_origins_env.split(",") if origin.strip()]
+    )
 
-# Eliminar duplicados manteniendo orden
 origins = list(dict.fromkeys(origins))
 
 app.add_middleware(
@@ -53,46 +59,45 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ========== MIDDLEWARE DE LOGGING (opcional) ==========
-from starlette.middleware.base import BaseHTTPMiddleware
-import logging
-
+# ========== MIDDLEWARE DE LOGGING ==========
 logging.basicConfig(level=logging.INFO)
+
 
 class LogMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
         logging.info(f"📡 {request.method} {request.url}")
-        response = await call_next(request)
-        return response
+        return await call_next(request)
+
 
 app.add_middleware(LogMiddleware)
+
 
 # ========== ENDPOINTS BÁSICOS ==========
 @app.get("/")
 def root():
     return {"message": "Proyecto VS API funcionando", "status": "ok"}
 
+
 @app.get("/health")
 def health_check():
     return {"status": "healthy", "database": "connected"}
 
+
 # ========== RUTAS DE LA API ==========
-from .routers import videos
 app.include_router(videos.router)
 
-# ========== MANEJO DE ERRORES GLOBAL (opcional) ==========
-from fastapi import Request
-from fastapi.responses import JSONResponse
 
+# ========== MANEJO DE ERRORES GLOBAL ==========
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     logging.error(f"Error no controlado: {exc}")
     return JSONResponse(
         status_code=500,
-        content={"message": "Error interno del servidor", "detail": str(exc)}
+        content={"message": "Error interno del servidor", "detail": str(exc)},
     )
 
-# ========== PARA EJECUTAR DIRECTAMENTE (opcional) ==========
+
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run(app, host="0.0.0.0", port=8000, reload=True)
