@@ -154,15 +154,21 @@ function TrendingChart() {
   return (
     <div className="trending-view">
       <div className="trending-header">
-        <h2>📈 Tendencias de YouTube</h2>
-        <p>Videos más populares del momento</p>
+        <span className="trending-kicker">57 CHANNELS · DESCUBRIMIENTO</span>
+        <div className="trending-heading-row">
+          <div>
+            <h2>Tendencias <span>YouTube</span></h2>
+            <p>Lo que está captando la atención ahora.</p>
+          </div>
+          <div className="trending-live-indicator"><i /> {dataSource === 'search_fallback' ? 'Top reciente' : 'En tiempo real'}</div>
+        </div>
       </div>
 
       {/* Filtros */}
-      <div className="filters">
+      <div className="filters trending-filters">
         <div className="filter-group">
-          <label>🌍 País</label>
-          <select value={regionCode} onChange={(e) => setRegionCode(e.target.value)}>
+          <label htmlFor="trending-country">PAÍS</label>
+          <select id="trending-country" value={regionCode} onChange={(e) => setRegionCode(e.target.value)}>
             {countries.map((country) => (
               <option key={country.code} value={country.code}>
                 {country.name}
@@ -172,8 +178,9 @@ function TrendingChart() {
         </div>
 
         <div className="filter-group">
-          <label>📂 Categoría</label>
+          <label htmlFor="trending-category">CATEGORÍA</label>
           <select
+            id="trending-category"
             value={categoryId || ''}
             onChange={(e) => setCategoryId(e.target.value || null)}
           >
@@ -186,8 +193,9 @@ function TrendingChart() {
         </div>
 
         <div className="filter-group">
-          <label>📊 Cantidad</label>
+          <label htmlFor="trending-count">RESULTADOS</label>
           <select
+            id="trending-count"
             value={maxResults}
             onChange={(e) => setMaxResults(Number(e.target.value))}
           >
@@ -198,123 +206,63 @@ function TrendingChart() {
         </div>
 
         <button onClick={loadTrending} disabled={loading} className="refresh-btn">
-          🔄 Actualizar
+          {loading ? 'Actualizando…' : '↻ Actualizar'}
         </button>
       </div>
 
       {/* Resumen */}
       <div className="trending-summary">
-        <span>📍 {countries.find((c) => c.code === regionCode)?.name || regionCode}</span>
-        <span>📹 {videos.length} videos encontrados</span>
-        <span>
-          {dataSource === 'search_fallback'
-            ? '🔍 Top por vistas recientes (14 días)'
-            : '🔥 Actualizado al momento'}
-        </span>
+        <span>{countries.find((c) => c.code === regionCode)?.name || regionCode}</span>
+        <span>{videos.length} videos</span>
+        <span>{dataSource === 'search_fallback' ? 'Ordenados por vistas · últimos 14 días' : 'Más populares del momento'}</span>
       </div>
 
-      {error && <div className="error">{error}</div>}
+      {error && <div className="error trending-error"><div><strong>No pudimos cargar las tendencias</strong><span>{error}</span></div><button onClick={loadTrending} disabled={loading}>Reintentar</button></div>}
 
       {loading && <div className="loading">🔄 Cargando tendencias...</div>}
 
-      {/* Tabla de videos */}
+      {/* Ranking de videos */}
       {!loading && videos.length > 0 && (
-        <div className="trending-table-container">
-          <table className="trending-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Miniatura</th>
-                <th>Título / Canal</th>
-                <th>Métricas</th>
-                <th>Duración</th>
-                <th>Fecha</th>
-                <th>Acción</th>
-              </tr>
-            </thead>
-            <tbody>
-              {videos.map((video, index) => {
+        <div className="trending-grid">
+          {videos.map((video, index) => {
                 const title = video.title || 'Sin título';
                 const views = video.views || 0;
                 const likes = video.likes || 0;
                 const comments = video.comments || 0;
                 return (
-                  <tr key={video.video_id}>
-                    <td className="rank-cell">{index + 1}</td>
-                    <td className="thumbnail-cell">
+                  <article className={`trend-card${index === 0 ? ' trend-card-featured' : ''}`} key={video.video_id}>
+                    <div className="trend-card-cover" onClick={() => openVideoPopup(video)} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && openVideoPopup(video)}>
                       <img
                         src={video.thumbnail}
                         alt={title}
                         className="video-thumbnail"
-                        onClick={() => openVideoPopup(video)}
                       />
-                    </td>
-                    <td className="info-cell">
-                      <div className="video-title">
+                      <span className="trend-rank">#{String(index + 1).padStart(2, '0')}</span>
+                      <span className="trend-duration">{formatDuration(video.duration_seconds)}</span>
+                      {getVideoTypeTag(video)}
+                      <button className="trend-play" onClick={(e) => { e.stopPropagation(); openVideoPopup(video); }} aria-label={`Reproducir ${title}`}>▶</button>
+                    </div>
+                    <div className="trend-card-body">
+                      <div className="trend-card-title">
                         <a
                           href={`https://youtube.com/watch?v=${video.video_id}`}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          {title.length > 50 ? `${title.substring(0, 50)}...` : title}
+                          {title}
                         </a>
                       </div>
-                      <div className="video-channel">{video.channel_title}</div>
-                      {getVideoTypeTag(video)}
-                    </td>
-                    <td className="metrics-cell">
-                      <div className="metrics-horizontal">
-                        <div className="metric">
-                          <span className="metric-icon">👁️</span>
-                          <span className="metric-value">{formatNumber(views)}</span>
-                          <span className="metric-label">vistas</span>
-                        </div>
-                        <div className="metric">
-                          <span className="metric-icon">❤️</span>
-                          <span className="metric-value">{formatNumber(likes)}</span>
-                          <span className="metric-label">likes</span>
-                        </div>
-                        <div className="metric">
-                          <span className="metric-icon">💬</span>
-                          <span className="metric-value">{formatNumber(comments)}</span>
-                          <span className="metric-label">comentarios</span>
-                        </div>
-                        <div className="metric">
-                          <span className="metric-icon">📊</span>
-                          <span className="metric-value">
-                            {views > 0
-                              ? (((likes + comments) / views) * 100).toFixed(1)
-                              : 0}
-                            %
-                          </span>
-                          <span className="metric-label">engagement</span>
-                        </div>
+                      <div className="video-channel">{video.channel_title || 'Canal de YouTube'}</div>
+                      <div className="trend-card-metrics">
+                        <div><span>Vistas</span><strong>◉ {formatNumber(views)}</strong></div>
+                        <div><span>Me gusta</span><strong>♥ {formatNumber(likes)}</strong></div>
+                        <div><span>Interacción</span><strong>{views > 0 ? (((likes + comments) / views) * 100).toFixed(1) : 0}%</strong></div>
                       </div>
-                    </td>
-                    <td className="duration-cell">
-                      <span className="duration-badge">
-                        {formatDuration(video.duration_seconds)}
-                      </span>
-                    </td>
-                    <td className="date-cell">
-                      {video.published_at
-                        ? new Date(video.published_at).toLocaleDateString()
-                        : '-'}
-                    </td>
-                    <td className="action-cell">
-                      <button
-                        className="play-btn"
-                        onClick={() => openVideoPopup(video)}
-                        title="Ver video"
-                      >
-                        ▶️
-                      </button>
-                    </td>
-                  </tr>
+                      <div className="trend-card-footer"><span>{video.published_at ? new Date(video.published_at).toLocaleDateString() : 'Fecha no disponible'}</span><a href={`https://youtube.com/watch?v=${video.video_id}`} target="_blank" rel="noopener noreferrer">Ver en YouTube ↗</a></div>
+                    </div>
+                  </article>
                 );
-              })}
-            </tbody>
-          </table>
+          })}
         </div>
       )}
 
