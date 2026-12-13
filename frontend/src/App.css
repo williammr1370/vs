@@ -186,6 +186,8 @@ textarea { min-height: 92px; resize: vertical; }
   .filter-group select { width: 100%; min-width: 0; }
   .view-container button.refresh-btn { align-self: end; }
   .videos-header { align-items: flex-start; }
+  .video-format-toolbar { flex-wrap: wrap; }
+  .video-format-toolbar > span { margin-left: 0; }
   .videos-table, .trending-table { min-width: 680px; }
 }
 
@@ -218,6 +220,15 @@ textarea { min-height: 92px; resize: vertical; }
 .analytics-main .videos-section { min-height: 310px; margin: 0; }
 .analytics-main .channel-info { margin-bottom: 18px; }
 .video-count { margin-top: 12px !important; color: var(--mint) !important; font-size: 12px !important; }
+.video-format-toolbar { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: #0e171b; }
+.video-format-toolbar label { color: var(--muted); font-size: 11px; font-weight: 700; }
+.video-format-toolbar select { min-height: 36px; padding: 6px 30px 6px 10px; font-size: 12px; }
+.video-format-toolbar > span { margin-left: auto; color: var(--muted); font-size: 11px; }
+.video-format-badge { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid #7f9b9040; border-radius: 999px; color: #b8c8c3; background: #ffffff08; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.format-short { border-color: #bb8cff55; color: #d2b6ff; background: #bb8cff12; }
+.format-live, .format-premiere { border-color: #ff858555; color: #ffaaaa; background: #ff858512; }
+.format-video { border-color: #75e1c444; color: var(--mint); background: #75e1c40c; }
+.format-empty-state { border: 1px dashed var(--line); border-radius: 12px; background: #ffffff03; }
 .analytics-placeholder { display: grid; min-height: 310px; place-content: center; justify-items: center; padding: 32px; border: 1px dashed #33463f; border-radius: 18px; background: #0e171b70; text-align: center; }
 .placeholder-icon { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 14px; padding-left: 3px; border-radius: 50%; color: #071412; background: var(--mint); font-size: 17px; }
 .analytics-placeholder h2 { margin-bottom: 6px; color: var(--text); font-size: 17px; }

@@ -9,6 +9,7 @@ function ChannelAnalytics() {
   const [channelVideos, setChannelVideos] = useState([]);
   const [channelInfo, setChannelInfo] = useState(null);
   const [metricsWindowStart, setMetricsWindowStart] = useState(null);
+  const [formatFilter, setFormatFilter] = useState('all');
   const [loading, setLoading] = useState(false);
   const [fetchingAll, setFetchingAll] = useState(false);
   const [message, setMessage] = useState('');
@@ -113,6 +114,20 @@ function ChannelAnalytics() {
     }
     return `${minutes}:${secs.toString().padStart(2, '0')}`;
   };
+
+  const getVideoFormat = (video) => {
+    const contentType = (video.content_type || '').toLowerCase();
+    if (['short', 'live', 'premiere', 'video'].includes(contentType)) return contentType;
+    if (video.live_broadcast === 'live') return 'live';
+    if (video.live_broadcast === 'upcoming') return 'premiere';
+    if (video.duration_seconds > 0 && video.duration_seconds <= 60) return 'short';
+    return 'video';
+  };
+
+  const formatLabels = { video: 'Video', short: 'Short', live: 'En vivo', premiere: 'Estreno' };
+  const filteredVideos = formatFilter === 'all'
+    ? channelVideos
+    : channelVideos.filter((video) => getVideoFormat(video) === formatFilter);
 
   const getCountryDisplay = (countryCode) => {
     const countryMap = {
@@ -277,6 +292,24 @@ function ChannelAnalytics() {
             </div>
           )}
 
+          {!loading && channelVideos.length > 0 && (
+            <div className="video-format-toolbar">
+              <label htmlFor="video-format-filter">Formato</label>
+              <select
+                id="video-format-filter"
+                value={formatFilter}
+                onChange={(e) => setFormatFilter(e.target.value)}
+              >
+                <option value="all">Todos los formatos</option>
+                <option value="video">Videos</option>
+                <option value="short">Shorts</option>
+                <option value="live">En vivo</option>
+                <option value="premiere">Estrenos</option>
+              </select>
+              <span>{filteredVideos.length} de {channelVideos.length} publicaciones</span>
+            </div>
+          )}
+
           {loading ? (
             <div className="loading">🔄 Cargando videos...</div>
           ) : channelVideos.length === 0 ? (
@@ -286,6 +319,10 @@ function ChannelAnalytics() {
                 Actualizar datos
               </button>
             </div>
+          ) : filteredVideos.length === 0 ? (
+            <div className="no-videos format-empty-state">
+              <p>No hay publicaciones de formato {formatLabels[formatFilter]?.toLowerCase()} en los últimos siete días.</p>
+            </div>
           ) : (
             <div className="videos-table-container">
               <table className="videos-table">
@@ -293,6 +330,7 @@ function ChannelAnalytics() {
                   <tr>
                     <th>#</th>
                     <th>Título</th>
+                    <th>Formato</th>
                     <th>Fecha</th>
                     <th>Duración</th>
                     <th>Vistas</th>
@@ -302,13 +340,14 @@ function ChannelAnalytics() {
                   </tr>
                 </thead>
                 <tbody>
-                  {channelVideos.map((video, index) => {
+                  {filteredVideos.map((video, index) => {
                     const title = video.title || 'Sin título';
                     const views = video.views || 0;
                     const likes = video.likes || 0;
                     const comments = video.comments || 0;
                     const engagement =
                       views > 0 ? (((likes + comments) / views) * 100).toFixed(2) : 0;
+                    const videoFormat = getVideoFormat(video);
 
                     return (
                       <tr key={video.video_id}>
@@ -322,6 +361,7 @@ function ChannelAnalytics() {
                             {title.length > 60 ? `${title.substring(0, 60)}...` : title}
                           </a>
                         </td>
+                        <td><span className={`video-format-badge format-${videoFormat}`}>{formatLabels[videoFormat]}</span></td>
                         <td className="number">
                           {video.published_at
                             ? new Date(video.published_at).toLocaleDateString()
