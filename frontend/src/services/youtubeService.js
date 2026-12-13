@@ -1,10 +1,9 @@
 // frontend/src/services/youtubeService.js
 import axios from 'axios';
 
-const DEFAULT_API_URL = process.env.NODE_ENV === 'production'
-  ? 'https://vs-km08.onrender.com/api'
-  : 'http://localhost:8000/api';
-const API_BASE_URL = process.env.REACT_APP_API_URL || DEFAULT_API_URL;
+const API_BASE_URL = process.env.NODE_ENV === 'production'
+  ? '/api'
+  : process.env.REACT_APP_API_URL || 'http://localhost:8000/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
