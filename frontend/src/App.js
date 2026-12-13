@@ -10,20 +10,36 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <h1>VS metrics</h1>
-        
-        <nav className="main-nav">
-          <button 
+        <div className="app-topbar">
+          <div className="brand-lockup">
+            <span className="brand-mark" aria-hidden="true">VS</span>
+            <span>VS Metrics</span>
+          </div>
+          <span className="topbar-note">Panel de inteligencia de video</span>
+        </div>
+
+        <section className="hero">
+          <span className="eyebrow">YouTube · Analítica</span>
+          <h1>Datos que mueven <span>tu contenido.</span></h1>
+          <p>Explora el rendimiento de tus canales y descubre qué está marcando tendencia.</p>
+        </section>
+
+        <nav className="main-nav" aria-label="Secciones principales">
+          <button
+            type="button"
+            aria-pressed={activeView === 'analytics'}
             className={activeView === 'analytics' ? 'active' : ''}
             onClick={() => setActiveView('analytics')}
           >
-            📺 Análisis de Canales
+            Análisis de canales
           </button>
-          <button 
+          <button
+            type="button"
+            aria-pressed={activeView === 'trending'}
             className={activeView === 'trending' ? 'active' : ''}
             onClick={() => setActiveView('trending')}
           >
-            📈 Tendencias YouTube
+            Tendencias YouTube
           </button>
         </nav>
 

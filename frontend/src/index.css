@@ -1,52 +1,35 @@
-/* frontend/src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root {
-  /* ─── PALETA PRINCIPAL ─────────────────────────── */
-  --void:        #080B12;   /* negro profundo */
-  --deep:        #0D1220;   /* fondo oscuro */
-  --surface:     #121929;   /* tarjetas */
-  --border:      #1E2D45;   /* bordes sutiles */
-
-  --signal:      #00E5FF;   /* cian eléctrico — acento primario */
-  --pulse:       #7B5CFF;   /* violeta vibrante — acento secundario */
-  --flare:       #FF4D6A;   /* rojo coral — acento de alerta/énfasis */
-  --glow:        #00FFB2;   /* verde neón — acento de datos */
-
-  --white:       #F0F4FF;
-  --muted:       #6B7FA3;
-  --subtle:      #3A4D6B;
-
-  /* ─── GRADIENTES ───────────────────────────────── */
-  --grad-signal: linear-gradient(135deg, #00E5FF 0%, #7B5CFF 100%);
-  --grad-dark:   linear-gradient(180deg, #0D1220 0%, #080B12 100%);
-  --grad-card:   linear-gradient(145deg, #121929 0%, #0D1220 100%);
-  --grad-hero:   radial-gradient(ellipse 80% 60% at 60% 40%, rgba(123,92,255,0.18) 0%, transparent 70%),
-                 radial-gradient(ellipse 50% 40% at 20% 70%, rgba(0,229,255,0.12) 0%, transparent 60%);
-
-  /* ─── TIPOGRAFÍA ───────────────────────────────── */
-  --font-display: 'Syne', sans-serif;
-  --font-body:    'DM Sans', sans-serif;
-
-  /* ─── ESPACIADO ────────────────────────────────── */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
-  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
-  --s9: 96px;
+  color-scheme: dark;
+  --page: #0a1013;
+  --panel: #111a1f;
+  --line: #243238;
+  --mint: #75e1c4;
+  --text: #edf4f1;
+  --muted: #9baaa6;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', 'Segoe UI', sans-serif;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--page); scroll-behavior: smooth; }
 body {
-  background: var(--void);
-  color: var(--white);
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background: radial-gradient(ellipse at 80% -10%, #75e1c40c, transparent 36%), var(--page);
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.6;
-  overflow-x: hidden;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
-}
+button, input, textarea, select { font-family: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+::selection { color: #071311; background: var(--mint); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0b1215; }
+::-webkit-scrollbar-thumb { border: 2px solid #0b1215; border-radius: 999px; background: #425650; }
+::-webkit-scrollbar-thumb:hover { background: #638276; }
