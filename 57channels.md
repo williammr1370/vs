@@ -1,6 +1,6 @@
-VS Metrics — Resumen Ejecutivo del Proyecto
+57 Channels — Resumen Ejecutivo del Proyecto
 1. Visión General
-VS Metrics es una plataforma de análisis y monitoreo de métricas para creadores de contenido en múltiples plataformas de video y streaming (YouTube, Kick, Twitch, Instagram y TikTok). El objetivo principal es proporcionar un dashboard unificado e inteligente que permita comparar el rendimiento, engagement y crecimiento de canales en diferentes ecosistemas.
+57 Channels es una plataforma de análisis y monitoreo de métricas para creadores de contenido en múltiples plataformas de video y streaming (YouTube, Kick, Twitch, Instagram y TikTok). El objetivo principal es proporcionar un dashboard unificado e inteligente que permita comparar el rendimiento, engagement y crecimiento de canales en diferentes ecosistemas.
 
 2. Estado Actual (v0.2)
 La versión actual del proyecto está completamente funcional y desplegada en producción.
@@ -50,7 +50,7 @@ Ranking de crecimiento	🟡 Media	Streamers con mayor crecimiento de seguidores
 Análisis por juego/categoría	🟡 Media	¿Qué juegos atraen más audiencia?
 Alertas	🟢 Baja	Notificaciones cuando un streamer sube contenido
 Exportar reportes	🟢 Baja	Generar PDF/CSV con datos de un período
-Objetivo: Convertir VS Metrics en una herramienta de análisis avanzado, no solo de monitoreo.
+Objetivo: Convertir 57 Channels en una herramienta de análisis avanzado, no solo de monitoreo.
 
 4.4. v0.5 — Instagram + TikTok
 Tarea	Prioridad	Detalle
@@ -123,5 +123,5 @@ Estrategia de caché y límites de API		Pendiente
 División de tareas		Pendiente
 📌 Nota final: Este documento resume el estado actual del proyecto y la hoja de ruta definida. Está abierto a discusión y ajustes durante el brainstorming con el equipo.
 
-VS Metrics v0.3 — Elaborado el 14 de abril de 2026
+57 Channels v0.3 — Elaborado el 14 de abril de 2026
 

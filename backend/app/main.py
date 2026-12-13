@@ -25,7 +25,7 @@ models.Base.metadata.create_all(bind=engine)
 print("✅ Tablas listas")
 
 app = FastAPI(
-    title="Proyecto VS API",
+    title="57 Channels API",
     version="1.0.0",
     description="API para analítica de videos de YouTube",
 )
@@ -76,7 +76,7 @@ app.add_middleware(LogMiddleware)
 # ========== ENDPOINTS BÁSICOS ==========
 @app.get("/")
 def root():
-    return {"message": "Proyecto VS API funcionando", "status": "ok"}
+    return {"message": "57 Channels API funcionando", "status": "ok"}
 
 
 @app.get("/health")

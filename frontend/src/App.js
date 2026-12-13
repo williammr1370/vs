@@ -12,8 +12,8 @@ function App() {
       <header className="App-header">
         <div className="app-topbar">
           <div className="brand-lockup">
-            <span className="brand-mark" aria-hidden="true">VS</span>
-            <span>VS Metrics</span>
+            <span className="brand-mark" aria-hidden="true">57</span>
+            <span>Channels</span>
           </div>
           <span className="topbar-note">Panel de inteligencia de video</span>
         </div>
