@@ -109,3 +109,41 @@ textarea { min-height: 92px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Channel navigation follows YouTube's compact left menu. */
+.analytics-view { width: 100%; }
+.analytics-view .actions { display: flex; justify-content: flex-end; margin: 0 0 16px; }
+.analytics-layout { display: grid; grid-template-columns: minmax(230px, 270px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.channels-sidebar { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: hidden; padding: 12px 8px; background: #0e171b; border: 1px solid var(--line); border-radius: 16px; }
+.channels-sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 12px; border-bottom: 1px solid var(--line); }
+.channels-sidebar-heading h2 { margin: 0; color: var(--text); font-size: 13px; font-weight: 750; }
+.channels-sidebar-heading > span { min-width: 24px; padding: 2px 7px; border-radius: 999px; color: var(--muted); background: #ffffff0a; font-size: 11px; text-align: center; }
+.channels-list { max-height: calc(100vh - 100px); overflow-y: auto; padding-top: 7px; }
+.channel-list-row { display: flex; align-items: center; gap: 3px; padding: 2px 3px; border-radius: 11px; transition: background .16s ease; }
+.channel-list-row:hover, .channel-list-row.active { background: #ffffff0a; }
+.channel-list-button { display: flex; flex: 1; min-width: 0; align-items: center; gap: 11px; padding: 8px 7px; border: 0 !important; border-radius: 9px !important; background: transparent !important; color: var(--text) !important; text-align: left; text-transform: none !important; box-shadow: none !important; transform: none !important; }
+.channel-list-button:hover { filter: none !important; background: transparent !important; }
+.channel-avatar { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border-radius: 50%; color: #081412; background: var(--mint); font-size: 14px; font-weight: 800; }
+.channel-list-copy { display: flex; min-width: 0; flex-direction: column; gap: 1px; }
+.channel-list-name { overflow: hidden; color: var(--text); font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.channel-list-meta { overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.channel-list-row.active .channel-list-meta { color: var(--mint); }
+.channel-list-row .delete-channel-btn { position: static; display: grid; flex: 0 0 28px; width: 28px; height: 28px; opacity: .55; border-radius: 8px; font-size: 16px; }
+.channel-list-row:hover .delete-channel-btn, .channel-list-row:focus-within .delete-channel-btn { opacity: 1; }
+.channels-empty { margin: 0; padding: 14px 10px; color: var(--muted); font-size: 12px; }
+.analytics-main { min-width: 0; }
+.analytics-main .videos-section { min-height: 310px; margin: 0; }
+.analytics-main .channel-info { margin-bottom: 18px; }
+.video-count { margin-top: 12px !important; color: var(--mint) !important; font-size: 12px !important; }
+.analytics-placeholder { display: grid; min-height: 310px; place-content: center; justify-items: center; padding: 32px; border: 1px dashed #33463f; border-radius: 18px; background: #0e171b70; text-align: center; }
+.placeholder-icon { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 14px; padding-left: 3px; border-radius: 50%; color: #071412; background: var(--mint); font-size: 17px; }
+.analytics-placeholder h2 { margin-bottom: 6px; color: var(--text); font-size: 17px; }
+.analytics-placeholder p { max-width: 310px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 760px) {
+  .analytics-layout { grid-template-columns: 1fr; gap: 12px; }
+  .channels-sidebar { position: static; max-height: 280px; }
+  .channels-list { max-height: 220px; }
+  .analytics-view .actions { justify-content: stretch; }
+  .analytics-view .actions button { width: 100%; }
+}

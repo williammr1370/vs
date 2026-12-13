@@ -1,5 +1,5 @@
 # backend/app/routers/videos.py
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from googleapiclient.errors import HttpError
@@ -251,7 +251,7 @@ async def fetch_all_channels_stats(
 @router.get("/channel/{channel_id}/videos")
 async def get_channel_videos_with_metrics(
     channel_id: str,
-    start_date: str = "2026-03-01",
+    start_date: Optional[str] = None,
     db: Session = Depends(database.get_db),
 ):
     """Obtener todos los videos de un canal desde `start_date` con sus métricas."""
@@ -261,7 +261,22 @@ async def get_channel_videos_with_metrics(
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Error al procesar URL: {exc}")
 
-    published_after = f"{start_date}T00:00:00Z"
+    try:
+        if start_date:
+            parsed_start = datetime.fromisoformat(start_date.replace("Z", "+00:00"))
+            if parsed_start.tzinfo is None:
+                parsed_start = parsed_start.replace(tzinfo=timezone.utc)
+            published_after = parsed_start.astimezone(timezone.utc).isoformat().replace(
+                "+00:00", "Z"
+            )
+        else:
+            published_after = (
+                datetime.now(timezone.utc) - timedelta(days=7)
+            ).isoformat().replace("+00:00", "Z")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=f"Fecha de inicio inválida: {exc}")
+
+    start_label = published_after
 
     try:
         channel_info = youtube_api.get_channel_info(channel_id)
@@ -274,7 +289,7 @@ async def get_channel_videos_with_metrics(
                 "channel": channel_info,
                 "videos": [],
                 "total_videos": 0,
-                "date_range": {"start": start_date, "end": datetime.now().isoformat()},
+                "date_range": {"start": start_label, "end": datetime.now(timezone.utc).isoformat()},
             }
 
         video_ids = [v["video_id"] for v in videos_list]
@@ -304,7 +319,7 @@ async def get_channel_videos_with_metrics(
 
         return {
             "channel": channel_info,
-            "date_range": {"start": start_date, "end": datetime.now().isoformat()},
+            "date_range": {"start": start_label, "end": datetime.now(timezone.utc).isoformat()},
             "summary": {
                 "total_videos": len(all_video_details),
                 "total_views": total_views,

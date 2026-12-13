@@ -2,15 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { youtubeService } from '../services/youtubeService';
 
-const DEFAULT_START_DATE = '2026-03-01';
-
 function ChannelAnalytics() {
   const [channelUrls, setChannelUrls] = useState('');
   const [monitoredChannels, setMonitoredChannels] = useState([]);
   const [selectedChannel, setSelectedChannel] = useState(null);
   const [channelVideos, setChannelVideos] = useState([]);
   const [channelInfo, setChannelInfo] = useState(null);
-  const [startDate, setStartDate] = useState(DEFAULT_START_DATE);
+  const [metricsWindowStart, setMetricsWindowStart] = useState(null);
   const [loading, setLoading] = useState(false);
   const [fetchingAll, setFetchingAll] = useState(false);
   const [message, setMessage] = useState('');
@@ -28,12 +26,24 @@ function ChannelAnalytics() {
     }
   };
 
-  const loadChannelVideos = async (channelId, channelName, dateOverride = startDate) => {
+  const loadChannelVideos = async (channelId, channelName) => {
+    const windowStart = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const publishedAfter = windowStart.toISOString();
     setLoading(true);
     setSelectedChannel({ id: channelId, name: channelName });
+    setMetricsWindowStart(publishedAfter);
+    setChannelVideos([]);
     try {
-      const response = await youtubeService.getChannelVideosWithMetrics(channelId, dateOverride);
-      setChannelVideos(response.data.videos || []);
+      const response = await youtubeService.getChannelVideosWithMetrics(
+        channelId,
+        publishedAfter.slice(0, 10)
+      );
+      setChannelVideos(
+        (response.data.videos || []).filter((video) => {
+          const publishedAt = Date.parse(video.published_at);
+          return Number.isFinite(publishedAt) && publishedAt >= windowStart.getTime();
+        })
+      );
       setChannelInfo(response.data.channel);
     } catch (error) {
       console.error('Error cargando videos:', error);
@@ -151,13 +161,6 @@ function ChannelAnalytics() {
     }
   };
 
-  const handleDateChange = (newDate) => {
-    setStartDate(newDate);
-    if (selectedChannel && newDate) {
-      loadChannelVideos(selectedChannel.id, selectedChannel.name, newDate);
-    }
-  };
-
   return (
     <div className="analytics-view">
       {/* Formulario para agregar canales */}
@@ -184,53 +187,64 @@ function ChannelAnalytics() {
         </button>
       </div>
 
-      {/* Lista de canales monitoreados */}
-      <div className="channels-section">
-        <h2>📺 Canales Monitoreados</h2>
-        {monitoredChannels.length === 0 ? (
-          <p>No hay canales agregados. ¡Agrega algunos arriba!</p>
-        ) : (
-          <div className="channels-grid">
-            {monitoredChannels.map((channel) => (
-              <div
-                key={channel.id}
-                className={`channel-card ${selectedChannel?.id === channel.channel_id ? 'active' : ''}`}
-                onClick={() => loadChannelVideos(channel.channel_id, channel.channel_name)}
-              >
-                <button
-                  className="delete-channel-btn"
-                  onClick={(e) =>
-                    handleDeleteChannel(
-                      channel.id,
-                      channel.channel_id,
-                      channel.channel_name || channel.channel_id,
-                      e
-                    )
-                  }
-                  title="Eliminar canal"
-                >
-                  ✖
-                </button>
-
-                <h3>{channel.channel_name || channel.channel_id}</h3>
-                {channel.channel_country_display && (
-                  <p className="channel-country-badge">{channel.channel_country_display}</p>
-                )}
-                <p className="url">{channel.url}</p>
-                {channel.last_fetched && (
-                  <p className="last-fetch">
-                    🕒 {new Date(channel.last_fetched).toLocaleDateString()}
-                  </p>
-                )}
-              </div>
-            ))}
+      <div className="analytics-layout">
+        <aside className="channels-sidebar" aria-label="Canales monitoreados">
+          <div className="channels-sidebar-heading">
+            <h2>Canales</h2>
+            <span>{monitoredChannels.length}</span>
           </div>
-        )}
-      </div>
+          {monitoredChannels.length === 0 ? (
+            <p className="channels-empty">Agrega canales para ver sus métricas.</p>
+          ) : (
+            <nav className="channels-list" aria-label="Seleccionar canal">
+              {monitoredChannels.map((channel) => {
+                const channelName = channel.channel_name || channel.channel_id;
+                const isSelected = selectedChannel?.id === channel.channel_id;
+                return (
+                  <div className={`channel-list-row ${isSelected ? 'active' : ''}`} key={channel.id}>
+                    <button
+                      type="button"
+                      className="channel-list-button"
+                      aria-pressed={isSelected}
+                      onClick={() => loadChannelVideos(channel.channel_id, channelName)}
+                      title={channel.url || channelName}
+                    >
+                      <span className="channel-avatar" aria-hidden="true">
+                        {channelName.trim().charAt(0).toUpperCase() || 'Y'}
+                      </span>
+                      <span className="channel-list-copy">
+                        <span className="channel-list-name">{channelName}</span>
+                        <span className="channel-list-meta">
+                          {channel.channel_country_display || (channel.last_fetched
+                            ? `Actualizado ${new Date(channel.last_fetched).toLocaleDateString()}`
+                            : 'Canal monitoreado')}
+                        </span>
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="delete-channel-btn"
+                      onClick={(e) => handleDeleteChannel(
+                        channel.id,
+                        channel.channel_id,
+                        channelName,
+                        e
+                      )}
+                      title={`Eliminar ${channelName}`}
+                      aria-label={`Eliminar ${channelName}`}
+                    >
+                      ×
+                    </button>
+                  </div>
+                );
+              })}
+            </nav>
+          )}
+        </aside>
 
-      {/* Lista de videos del canal seleccionado */}
-      {selectedChannel && (
-        <div className="videos-section">
+        <main className="analytics-main" aria-live="polite">
+          {selectedChannel ? (
+            <div className="videos-section">
           <div className="videos-header">
             <h2>📹 Videos de {selectedChannel.name}</h2>
             <button
@@ -253,17 +267,12 @@ function ChannelAnalytics() {
                   📍 País de origen: {getCountryDisplay(channelInfo.channel_country)}
                 </p>
               )}
-              <div className="filter-group" style={{ margin: '8px 0' }}>
-                <label htmlFor="channel-start-date">📅 Desde: </label>
-                <input
-                  id="channel-start-date"
-                  type="date"
-                  value={startDate}
-                  onChange={(e) => handleDateChange(e.target.value)}
-                />
-              </div>
               <p className="video-count">
-                📹 Videos desde {startDate}: {channelVideos.length}
+                📅 Últimos 7 días{metricsWindowStart && (
+                  <> · desde {new Date(metricsWindowStart).toLocaleString('es-PE', {
+                    day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+                  })}</>
+                )} · {channelVideos.length} publicaciones
               </p>
             </div>
           )}
@@ -330,8 +339,16 @@ function ChannelAnalytics() {
               </table>
             </div>
           )}
-        </div>
-      )}
+            </div>
+          ) : (
+            <div className="analytics-placeholder">
+              <span className="placeholder-icon" aria-hidden="true">▶</span>
+              <h2>Selecciona un canal</h2>
+              <p>Elige uno del menú para consultar sus publicaciones de los últimos siete días.</p>
+            </div>
+          )}
+        </main>
+      </div>
     </div>
   );
 }
