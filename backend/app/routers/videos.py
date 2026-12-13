@@ -34,6 +34,15 @@ class ChannelURLInput(BaseModel):
     urls: List[str]
 
 
+class TrendingChannelInput(BaseModel):
+    channel_id: str
+    channel_name: str
+
+
+class TrendingChannelsInput(BaseModel):
+    channels: List[TrendingChannelInput]
+
+
 @router.get("/channel/{channel_id}")
 async def get_channel_videos(
     channel_id: str,
@@ -145,6 +154,61 @@ async def add_channels(
             )
 
     return results
+
+
+@router.post("/channels/add-trending")
+async def add_trending_channels(
+    input_data: TrendingChannelsInput,
+    db: Session = Depends(database.get_db),
+):
+    """Monitorear los canales que aparecen en Tendencias sin consultas extra a YouTube."""
+    results = []
+    pending = {}
+    for channel in input_data.channels:
+        channel_id = channel.channel_id.strip()
+        channel_name = channel.channel_name.strip() or channel_id
+        if not channel_id.startswith("UC"):
+            results.append({"channel_id": channel_id, "status": "error"})
+            continue
+        pending.setdefault(channel_id, channel_name)
+
+    if not pending:
+        return {"added": 0, "existing": 0, "results": results}
+
+    existing_channels = (
+        db.query(models.MonitoredChannel)
+        .filter(models.MonitoredChannel.channel_id.in_(list(pending)))
+        .all()
+    )
+    existing_by_id = {channel.channel_id: channel for channel in existing_channels}
+    added_count = 0
+
+    for channel_id, channel_name in pending.items():
+        existing = existing_by_id.get(channel_id)
+        if existing:
+            changed = not existing.is_active or existing.channel_name != channel_name
+            existing.is_active = True
+            existing.channel_name = channel_name
+            if changed:
+                existing.updated_at = datetime.utcnow()
+            results.append({"channel_id": channel_id, "status": "already_exists"})
+            continue
+
+        db.add(models.MonitoredChannel(
+            channel_url=f"https://youtube.com/channel/{channel_id}",
+            channel_id=channel_id,
+            channel_name=channel_name,
+            is_active=True,
+        ))
+        added_count += 1
+        results.append({"channel_id": channel_id, "status": "success"})
+
+    db.commit()
+    return {
+        "added": added_count,
+        "existing": len(pending) - added_count,
+        "results": results,
+    }
 
 
 @router.options("/channels/add")

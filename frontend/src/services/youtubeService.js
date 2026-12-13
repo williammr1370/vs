@@ -16,6 +16,7 @@ export const youtubeService = {
   // ========== VISTA ACTUAL (Canales Monitoreados) ==========
   getMonitoredChannels: () => api.get('/videos/channels/monitored'),
   addChannels: (data) => api.post('/videos/channels/add', data),
+  addTrendingChannels: (channels) => api.post('/videos/channels/add-trending', { channels }),
   fetchAllChannels: () => api.post('/videos/channels/fetch-all'),
   getChannelVideosWithMetrics: (channelId, publishedAfter) =>
     api.get(`/videos/channel/${encodeURIComponent(channelId)}/videos`, {

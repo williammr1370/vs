@@ -50,9 +50,10 @@ function TrendingChart() {
   const [error, setError] = useState(null);
   const [regionCode, setRegionCode] = useState('PE');
   const [categoryId, setCategoryId] = useState(null);
-  const [maxResults, setMaxResults] = useState(50);
+  const [maxResults, setMaxResults] = useState(57);
   const [dataSource, setDataSource] = useState('mostPopular');
   const [selectedVideo, setSelectedVideo] = useState(null);
+  const [channelSyncStatus, setChannelSyncStatus] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -91,11 +92,37 @@ function TrendingChart() {
         categoryId,
         maxResults
       );
-      setVideos(response.data.videos || []);
+      const trendingVideos = response.data.videos || [];
+      setVideos(trendingVideos);
       setDataSource(response.data.source || 'mostPopular');
+      const channelsById = new Map();
+      trendingVideos.forEach((video) => {
+        if (video.channel_id?.startsWith('UC')) {
+          channelsById.set(video.channel_id, video.channel_title || video.channel_id);
+        }
+      });
+      if (channelsById.size) {
+        setChannelSyncStatus('Añadiendo canales al análisis…');
+        try {
+          const syncResponse = await youtubeService.addTrendingChannels(
+            Array.from(channelsById, ([channel_id, channel_name]) => ({ channel_id, channel_name }))
+          );
+          const { added = 0, existing = 0 } = syncResponse.data || {};
+          setChannelSyncStatus(
+            added
+              ? `${added} canales nuevos añadidos al Análisis de canales · ${existing} ya estaban guardados`
+              : `${existing} canales de Tendencias ya están en Análisis de canales`
+          );
+        } catch (syncError) {
+          setChannelSyncStatus('No se pudieron sincronizar los canales con Análisis de canales');
+        }
+      } else {
+        setChannelSyncStatus('No hay canales para agregar en estos resultados');
+      }
     } catch (err) {
       setError(err.response?.data?.detail || 'Error al cargar tendencias');
       setVideos([]);
+      setChannelSyncStatus('');
     } finally {
       setLoading(false);
     }
@@ -200,7 +227,7 @@ function TrendingChart() {
             onChange={(e) => setMaxResults(Number(e.target.value))}
           >
             <option value={25}>25 videos</option>
-            <option value={50}>50 videos</option>
+            <option value={57}>57 videos</option>
             <option value={100}>100 videos</option>
           </select>
         </div>
@@ -216,6 +243,7 @@ function TrendingChart() {
         <span>{videos.length} videos</span>
         <span>{dataSource === 'search_fallback' ? 'Ordenados por vistas · últimos 14 días' : 'Más populares del momento'}</span>
       </div>
+      {channelSyncStatus && <div className="trending-sync-status" role="status"><span aria-hidden="true">↗</span>{channelSyncStatus}</div>}
 
       {error && <div className="error trending-error"><div><strong>No pudimos cargar las tendencias</strong><span>{error}</span></div><button onClick={loadTrending} disabled={loading}>Reintentar</button></div>}
 
