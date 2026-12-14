@@ -125,3 +125,8 @@ División de tareas		Pendiente
 
 57 Channels v0.3 — Elaborado el 14 de abril de 2026
 
+## Búsqueda de videos por canción
+
+La pestaña **Buscar videos** consulta YouTube por artista y título. Muestra hasta 15 posibles coincidencias con enlace, canal, fecha de publicación y acumulados públicos de vistas, me gusta y comentarios. Un dato no publicado se distingue de cero. Las cifras no representan oyentes únicos, reproducciones en Ecuador ni emisiones de radio; tampoco se suman entre videos. Verificar la versión y el canal antes de citar un resultado.
+
+El servidor reutiliza `YOUTUBE_API_KEY`. La búsqueda se ejecuta al enviar el formulario, se consulta el detalle en un solo lote y se guardan resultados por 15 minutos. Hay un tope de 40 consultas nuevas por proceso en 24 horas; no sustituye el límite del proyecto de Google ni un límite compartido entre réplicas. Los enlaces a otras plataformas no consultan sus APIs ni reportan sus cifras.

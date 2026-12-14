@@ -1,6 +1,7 @@
 // frontend/src/App.js
 import React, { useState } from 'react';
 import ChannelAnalytics from './components/ChannelAnalytics';
+import SongVideoSearch from './components/SongVideoSearch';
 import TrendingChart from './components/TrendingChart';
 import './App.css';
 
@@ -41,11 +42,20 @@ function App() {
           >
             Tendencias YouTube
           </button>
+          <button
+            type="button"
+            aria-pressed={activeView === 'song-search'}
+            className={activeView === 'song-search' ? 'active' : ''}
+            onClick={() => setActiveView('song-search')}
+          >
+            Buscar videos
+          </button>
         </nav>
 
         <div className="view-container">
           {activeView === 'analytics' && <ChannelAnalytics />}
           {activeView === 'trending' && <TrendingChart />}
+          <div hidden={activeView !== 'song-search'}><SongVideoSearch /></div>
         </div>
       </header>
     </div>

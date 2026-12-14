@@ -17,7 +17,7 @@ else:
 
 from . import models
 from .database import engine
-from .routers import videos
+from .routers import video_search, videos
 
 # Verificar/Crear tablas en la base de datos al iniciar
 print("🔨 Verificando/Creando tablas en la base de datos...")
@@ -86,6 +86,7 @@ def health_check():
 
 # ========== RUTAS DE LA API ==========
 app.include_router(videos.router)
+app.include_router(video_search.router)
 
 
 # ========== MANEJO DE ERRORES GLOBAL ==========

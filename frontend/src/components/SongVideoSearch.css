@@ -1,0 +1,53 @@
+.song-search {
+  padding: clamp(1rem, 3vw, 2rem);
+  text-align: left;
+}
+.song-search h2 { margin-top: 0; }
+.song-search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+  margin: 1.25rem 0;
+}
+.song-search-form label {
+  display: grid;
+  gap: .35rem;
+  flex: 1 1 13rem;
+  font-weight: 600;
+}
+.song-search-form input,
+.song-search-form button {
+  padding: .65rem .8rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  font: inherit;
+}
+.song-search-form input { width: 100%; box-sizing: border-box; }
+.song-search-form button { cursor: pointer; font-weight: 650; }
+.song-search-form button:disabled { cursor: default; opacity: .65; }
+.song-search-results {
+  display: grid;
+  gap: .8rem;
+  list-style: none;
+  padding: 0;
+}
+.song-search-results li {
+  display: flex;
+  gap: 1rem;
+  align-items: start;
+  border: 1px solid #8885;
+  border-radius: .75rem;
+  padding: .85rem;
+}
+.song-search-results img { width: min(26%, 160px); aspect-ratio: 16 / 9; object-fit: cover; border-radius: .4rem; }
+.song-search-results li > div { min-width: 0; overflow-wrap: anywhere; }
+.song-search-results a { color: inherit; font-weight: 700; }
+.song-search-results p { margin: .35rem 0; }
+.song-search-results dl { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: .55rem 0 0; }
+.song-search-results dt { font-size: .83rem; }
+.song-search-results dd { margin: 0; font-weight: 650; }
+
+.song-search-sources { margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid #8885; }
+.song-search-sources ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 0; }
+.song-search-sources a { color: inherit; }

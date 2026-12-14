@@ -13,6 +13,10 @@ const api = axios.create({
 });
 
 export const youtubeService = {
+  searchSongVideos: (artist, song) => api.get('/videos/search', {
+    params: { artist, song }, timeout: 25000,
+  }),
+
   // ========== VISTA ACTUAL (Canales Monitoreados) ==========
   getMonitoredChannels: () => api.get('/videos/channels/monitored'),
   addChannels: (data) => api.post('/videos/channels/add', data),
