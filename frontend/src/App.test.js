@@ -53,3 +53,13 @@ test('opens the new tab and displays public results without inventing counts', a
   expect([...result.querySelectorAll('dd')].map((node) => node.textContent)).toEqual(['0', 'No disponible', '2']);
   expect(section.textContent).toContain('Son métricas globales de YouTube.');
 });
+
+test('opens the advertising pilot independently of the video search', () => {
+  const tab = [...container.querySelectorAll('nav button')]
+    .find((button) => button.textContent.trim() === 'Monitoreo de publicidad');
+  act(() => tab.click());
+  expect(tab.getAttribute('aria-pressed')).toBe('true');
+  expect(container.querySelector('#ad-pilot-heading').textContent).toBe('Monitoreo de publicidad');
+  expect(container.querySelector('.song-search').parentElement.hidden).toBe(true);
+  expect(youtubeService.searchSongVideos).not.toHaveBeenCalled();
+});
