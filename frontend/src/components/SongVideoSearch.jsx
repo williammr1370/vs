@@ -40,7 +40,7 @@ export default function SongVideoSearch() {
   return (
     <section className="song-search" aria-labelledby="song-search-heading">
       <h2 id="song-search-heading">Buscar videos de una canción</h2>
-      <p>Consulta métricas públicas de YouTube por video. No son cifras de Ecuador ni evidencia de emisiones radiales.</p>
+      <p>Consulta métricas públicas de YouTube por video. Son métricas globales de YouTube.</p>
       <form className="song-search-form" onSubmit={submit}>
         <label>Artista
           <input value={artist} onChange={(event) => setArtist(event.target.value)} maxLength={120} required />

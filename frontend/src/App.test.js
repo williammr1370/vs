@@ -51,5 +51,5 @@ test('opens the new tab and displays public results without inventing counts', a
   const result = section.querySelector('.song-search-results li');
   expect(result.querySelector('a').href).toBe('https://www.youtube.com/watch?v=AAAAAAAAAAA');
   expect([...result.querySelectorAll('dd')].map((node) => node.textContent)).toEqual(['0', 'No disponible', '2']);
-  expect(section.textContent).toContain('ni evidencia de emisiones radiales');
+  expect(section.textContent).toContain('Son métricas globales de YouTube.');
 });
