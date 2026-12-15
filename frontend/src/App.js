@@ -1,5 +1,6 @@
 // frontend/src/App.js
 import React, { useState } from 'react';
+import AdMonitoring from './components/AdMonitoring';
 import ChannelAnalytics from './components/ChannelAnalytics';
 import SongVideoSearch from './components/SongVideoSearch';
 import TrendingChart from './components/TrendingChart';
@@ -50,9 +51,18 @@ function App() {
           >
             Buscar videos
           </button>
+          <button
+            type="button"
+            aria-pressed={activeView === 'ad-monitor'}
+            className={activeView === 'ad-monitor' ? 'active' : ''}
+            onClick={() => setActiveView('ad-monitor')}
+          >
+            Monitoreo de publicidad
+          </button>
         </nav>
 
         <div className="view-container">
+          {activeView === 'ad-monitor' && <AdMonitoring />}
           {activeView === 'analytics' && <ChannelAnalytics />}
           {activeView === 'trending' && <TrendingChart />}
           <div hidden={activeView !== 'song-search'}><SongVideoSearch /></div>
