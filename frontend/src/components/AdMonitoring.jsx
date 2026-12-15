@@ -109,7 +109,7 @@ export default function AdMonitoring() {
       return;
     }
     record.url = url;
-    const id = editing || (globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + '-' + Math.random());
+    const id = editing || (window.crypto?.randomUUID?.() ?? String(Date.now()) + '-' + Math.random());
     const records = editing
       ? saved.records.map((row) => row.id === id ? { ...record, id } : row)
       : [{ ...record, id }, ...saved.records];
