@@ -144,9 +144,9 @@ export default function AdMonitoring() {
       <form className="ad-pilot-form" onSubmit={submit} aria-label="Registro de anuncio">
         <label>Fecha en Perú<input name="date" type="date" required value={form.date} onChange={field} /></label>
         <label>Marca<input name="brand" maxLength={100} required value={form.brand} onChange={field} /></label>
-        <label>Plataforma<select name="platform" value={form.platform} onChange={field}>{platforms.map((item) => <option key={item}>{item}</option>)}</select></label>
-        <label>Fuente<select name="source" value={form.source} onChange={field}>{sources.map((item) => <option key={item}>{item}</option>)}</select></label>
-        <label>Dispositivo<select name="device" value={form.device} onChange={field}>{devices.map((item) => <option key={item}>{item}</option>)}</select></label>
+        <label>Plataforma<select name="platform" aria-label="Plataforma" value={form.platform} onChange={field}>{platforms.map((item) => <option key={item}>{item}</option>)}</select></label>
+        <label>Fuente<select name="source" aria-label="Fuente" value={form.source} onChange={field}>{sources.map((item) => <option key={item}>{item}</option>)}</select></label>
+        <label>Dispositivo<select name="device" aria-label="Dispositivo" value={form.device} onChange={field}>{devices.map((item) => <option key={item}>{item}</option>)}</select></label>
         <label>Pieza o campaña<input name="creative" maxLength={180} required value={form.creative} onChange={field} /></label>
         <label>Enlace de evidencia (opcional)<input name="url" type="url" maxLength={1500} value={form.url} onChange={field} /></label>
         <label>Notas (opcional)<input name="notes" maxLength={500} value={form.notes} onChange={field} /></label>
@@ -159,8 +159,8 @@ export default function AdMonitoring() {
       <h3>Registros del piloto</h3>
       <div className="ad-pilot-filters">
         <label>Filtrar marca<input value={brandFilter} onChange={(event) => setBrandFilter(event.target.value)} /></label>
-        <label>Filtrar plataforma<select value={platformFilter} onChange={(event) => setPlatformFilter(event.target.value)}><option value="">Todas</option>{platforms.map((item) => <option key={item}>{item}</option>)}</select></label>
-        <label>Filtrar fuente<select value={sourceFilter} onChange={(event) => setSourceFilter(event.target.value)}><option value="">Todas</option>{sources.map((item) => <option key={item}>{item}</option>)}</select></label>
+        <label>Filtrar plataforma<select aria-label="Filtrar plataforma" value={platformFilter} onChange={(event) => setPlatformFilter(event.target.value)}><option value="">Todas</option>{platforms.map((item) => <option key={item}>{item}</option>)}</select></label>
+        <label>Filtrar fuente<select aria-label="Filtrar fuente" value={sourceFilter} onChange={(event) => setSourceFilter(event.target.value)}><option value="">Todas</option>{sources.map((item) => <option key={item}>{item}</option>)}</select></label>
         <button type="button" disabled={!matches.length} onClick={exportCsv}>Exportar resultados a CSV</button>
       </div>
       <p aria-live="polite">{matches.length} de {saved.records.length} registros</p>
