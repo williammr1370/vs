@@ -40,6 +40,7 @@ origins = [
     "http://127.0.0.1:8000",
     "https://vs-alpha-seven.vercel.app",
     "https://57channels.bmat.info",
+    "https://57channels.m3trik4.com",
     "https://vs-km08.onrender.com",
     "https://videostreaming.bmat.info",
 ]
